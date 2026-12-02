@@ -3,605 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Sahan Journal — Community Citation Tracker v0.5</title>
-    <style>
-      :root {
-        --red: #ff2c20;
-        --black: #080808;
-        --ink: #171717;
-        --paper: #f4f0e9;
-        --card: #fff;
-        --line: #d8d2c9;
-        --muted: #706b64;
-        --soft: #faf8f4;
-        --softred: #fff1ef;
-        --green: #1c6c4e;
-        --gold: #8b5d16;
-        --shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: var(--paper);
-        color: var(--ink);
-        font-family: Arial, Helvetica, sans-serif;
-      }
-      a {
-        color: #a91f18;
-      }
-      button,
-      input,
-      select,
-      textarea {
-        font: inherit;
-      }
-      .wrap {
-        max-width: 1280px;
-        margin: auto;
-      }
-      .top {
-        background: #000;
-        border-bottom: 6px solid var(--red);
-      }
-      .top .wrap {
-        padding: 14px 22px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 18px;
-      }
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        color: #fff;
-        font-weight: 900;
-        font-size: 25px;
-        letter-spacing: -0.04em;
-      }
-      .brand img {
-        height: 42px;
-        width: auto;
-        display: block;
-      }
-      .brand-fallback span {
-        color: var(--red);
-      }
-      .product {
-        color: #fff;
-        font-size: 12px;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        font-weight: 800;
-      }
-      .hero {
-        background: #fff;
-      }
-      .hero .wrap {
-        padding: 34px 22px 28px;
-      }
-      .kicker {
-        color: var(--red);
-        font-weight: 900;
-        text-transform: uppercase;
-        letter-spacing: 0.09em;
-        font-size: 12px;
-      }
-      .hero h1 {
-        font-size: clamp(34px, 5vw, 58px);
-        letter-spacing: -0.05em;
-        line-height: 1;
-        margin: 8px 0 12px;
-      }
-      .hero p {
-        max-width: 900px;
-        margin: 0;
-        color: #4d4944;
-        font-size: 17px;
-        line-height: 1.5;
-      }
-      main {
-        padding: 22px 22px 60px;
-      }
-      .notice {
-        background: #fff;
-        border-left: 6px solid var(--red);
-        padding: 13px 16px;
-        margin-bottom: 18px;
-        font-size: 13px;
-        line-height: 1.5;
-      }
-      .tabs {
-        display: flex;
-        gap: 0;
-        border-bottom: 1px solid var(--line);
-        margin-bottom: 18px;
-        overflow: auto;
-      }
-      .tab {
-        border: 0;
-        background: transparent;
-        padding: 12px 16px;
-        font-weight: 900;
-        border-bottom: 4px solid transparent;
-        white-space: nowrap;
-        cursor: pointer;
-      }
-      .tab.active {
-        border-color: var(--red);
-      }
-      .panel {
-        background: #fff;
-        border: 1px solid var(--line);
-        box-shadow: var(--shadow);
-      }
-      .builder {
-        padding: 22px;
-      }
-      .builder h2 {
-        margin: 0 0 5px;
-        font-size: 25px;
-      }
-      .builder p {
-        margin: 0 0 18px;
-        color: var(--muted);
-      }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(12, 1fr);
-        gap: 13px;
-      }
-      .field {
-        grid-column: span 3;
-      }
-      .field.wide {
-        grid-column: span 6;
-      }
-      .field.small {
-        grid-column: span 2;
-      }
-      .full {
-        grid-column: 1/-1;
-      }
-      label {
-        display: block;
-        font-size: 11px;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        font-weight: 900;
-        margin-bottom: 6px;
-      }
-      input,
-      select,
-      textarea {
-        width: 100%;
-        border: 1px solid #bbb5ac;
-        background: #fff;
-        padding: 11px 12px;
-        color: #111;
-      }
-      input:focus,
-      select:focus,
-      textarea:focus {
-        outline: 3px solid #ffd6d2;
-        border-color: var(--red);
-      }
-      .picker {
-        position: relative;
-      }
-      .picker-box {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 5px;
-        border: 1px solid #bbb5ac;
-        background: #fff;
-        padding: 5px 6px;
-        min-height: 43px;
-        cursor: text;
-      }
-      .picker-box:focus-within {
-        outline: 3px solid #ffd6d2;
-        border-color: var(--red);
-      }
-      .picker-chips {
-        display: contents;
-      }
-      .picker-box input {
-        flex: 1 1 90px;
-        min-width: 90px;
-        border: 0;
-        padding: 5px 6px;
-        outline: none;
-      }
-      .picker-box input:focus {
-        outline: none;
-      }
-      .chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        background: var(--softred);
-        border: 1px solid #f3c4bf;
-        padding: 3px 4px 3px 8px;
-        font-size: 12px;
-        font-weight: 700;
-        max-width: 100%;
-      }
-      .chip button {
-        border: 0;
-        background: none;
-        cursor: pointer;
-        font-size: 14px;
-        line-height: 1;
-        padding: 0 3px;
-        color: var(--muted);
-      }
-      .chip button:hover {
-        color: #000;
-      }
-      .picker-list {
-        position: absolute;
-        z-index: 20;
-        left: 0;
-        right: 0;
-        top: calc(100% + 2px);
-        max-height: 280px;
-        overflow-y: auto;
-        background: #fff;
-        border: 1px solid #bbb5ac;
-        box-shadow: var(--shadow);
-      }
-      .picker-opt {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 10px;
-        cursor: pointer;
-        font-size: 14px;
-      }
-      .picker-opt .check {
-        width: 14px;
-        flex: none;
-        font-weight: 900;
-        color: var(--red);
-      }
-      .picker-opt .count {
-        margin-left: auto;
-        font-size: 12px;
-        color: var(--muted);
-      }
-      .picker-opt.active {
-        background: var(--soft);
-      }
-      .picker-opt.all {
-        font-weight: 900;
-        border-bottom: 1px solid var(--line);
-      }
-      .picker-empty {
-        padding: 10px;
-        font-size: 13px;
-        color: var(--muted);
-      }
-      .actions {
-        display: flex;
-        gap: 9px;
-        flex-wrap: wrap;
-        margin-top: 18px;
-      }
-      .btn {
-        border: 0;
-        padding: 11px 16px;
-        font-weight: 900;
-        cursor: pointer;
-      }
-      .btn.primary {
-        background: var(--red);
-        color: #000;
-      }
-      .btn.dark {
-        background: #000;
-        color: #fff;
-      }
-      .btn.light {
-        background: #eee9e1;
-      }
-      .btn:disabled {
-        opacity: 0.45;
-        cursor: not-allowed;
-      }
-      .status {
-        margin-top: 12px;
-        color: var(--muted);
-        font-size: 13px;
-      }
-      .status.error {
-        color: #9c261f;
-      }
-      .workspace {
-        display: grid;
-        grid-template-columns: 3fr 1fr;
-        gap: 18px;
-        margin-top: 18px;
-      }
-      .subpanel {
-        background: #fff;
-        border: 1px solid var(--line);
-        box-shadow: var(--shadow);
-      }
-      .subhead {
-        padding: 15px 17px;
-        border-bottom: 1px solid var(--line);
-        display: flex;
-        justify-content: space-between;
-        gap: 12px;
-        align-items: center;
-      }
-      .subhead-tools {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-      .btn.small-btn {
-        padding: 7px 11px;
-        font-size: 12px;
-      }
-      .subhead h2 {
-        margin: 0;
-        font-size: 19px;
-      }
-      .small {
-        font-size: 12px;
-        color: var(--muted);
-      }
-      .article-list {
-        max-height: 780px;
-        overflow: auto;
-      }
-      .article {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        gap: 10px;
-        padding: 13px 16px;
-        border-bottom: 1px solid var(--line);
-      }
-      .article:hover {
-        background: var(--softred);
-      }
-      .article input {
-        width: auto;
-        margin-top: 3px;
-      }
-      .article small {
-        display: block;
-        color: var(--muted);
-        margin-bottom: 4px;
-      }
-      .article strong {
-        line-height: 1.33;
-      }
-      .article strong a {
-        color: var(--ink);
-        text-decoration: none;
-      }
-      .article strong a:hover {
-        text-decoration: underline;
-      }
-      .summarybox {
-        padding: 18px;
-      }
-      .pillrow,
-      .badges {
-        display: flex;
-        gap: 6px;
-        flex-wrap: wrap;
-      }
-      .pill,
-      .badge {
-        font-size: 10px;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        padding: 4px 6px;
-        background: #eee;
-        border: 1px solid #ddd;
-      }
-      .badge.publisher {
-        background: #ece8ff;
-        color: #463494;
-      }
-      .badge.independent {
-        background: #e5f2ec;
-        color: #17583f;
-      }
-      .badge.action {
-        background: #fff0d6;
-        color: #835300;
-      }
-      .badge.cite {
-        background: #e8f0ff;
-        color: #274e8f;
-      }
-      .badge.commentary {
-        background: #fff0d6;
-        color: #6b4300;
-        border-color: #f0d49c;
-      }
-      .badge.linkonly {
-        background: #f1efec;
-        color: #5c5852;
-      }
-      .result-filters {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 10px 18px;
-        padding: 12px 16px;
-        border-bottom: 1px solid var(--line);
-        font-size: 13px;
-      }
-      .result-filters label.check {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        margin: 0;
-        font-size: 13px;
-        text-transform: none;
-        letter-spacing: 0;
-        font-weight: 700;
-        cursor: pointer;
-      }
-      .result-filters label.check input {
-        width: auto;
-      }
-      .result-filters input[type="search"] {
-        width: auto;
-        flex: 1 1 200px;
-        max-width: 320px;
-        padding: 7px 10px;
-      }
-      .result-filters .small {
-        margin-left: auto;
-      }
-      .reddit-controls {
-        padding: 18px;
-        border-bottom: 1px solid var(--line);
-        background: var(--soft);
-      }
-      .reddit-results {
-        padding: 16px;
-      }
-      .story-group {
-        margin-bottom: 22px;
-      }
-      .story-group > h3 {
-        font-size: 20px;
-        margin: 0 0 4px;
-      }
-      .story-group > p {
-        margin: 0 0 10px;
-        color: var(--muted);
-        font-size: 12px;
-      }
-      .postcard {
-        border: 1px solid var(--line);
-        padding: 14px;
-        margin: 12px 0;
-        background: #fff;
-      }
-      .posttop {
-        display: flex;
-        justify-content: space-between;
-        gap: 16px;
-      }
-      .postcard h4 {
-        font-size: 17px;
-        margin: 3px 0 6px;
-        line-height: 1.35;
-      }
-      .meta {
-        font-size: 12px;
-        color: var(--muted);
-      }
-      .reason {
-        font-size: 12px;
-        color: #4c4843;
-        margin-top: 6px;
-      }
-      .comments {
-        margin-top: 12px;
-        border-top: 1px solid var(--line);
-        padding-top: 10px;
-      }
-      .comment {
-        background: var(--soft);
-        border-left: 4px solid #bbb;
-        padding: 9px 11px;
-        margin: 8px 0;
-      }
-      .comment.action {
-        border-color: var(--gold);
-      }
-      .comment.cite {
-        border-color: #4779c7;
-      }
-      .comment .body {
-        line-height: 1.45;
-        font-size: 13px;
-      }
-      .links {
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin-top: 8px;
-        font-size: 12px;
-        font-weight: 800;
-      }
-      .empty {
-        text-align: center;
-        color: var(--muted);
-        padding: 34px 16px;
-      }
-      .progress {
-        padding: 11px 13px;
-        background: #fff7f6;
-        border: 1px solid #f0c4c0;
-        margin-bottom: 12px;
-      }
-      .errorbox {
-        background: #fff0ef;
-        color: #8d211b;
-        border: 1px solid #efb6b1;
-        padding: 12px;
-        margin: 10px 0;
-        white-space: pre-wrap;
-      }
-      .footer {
-        font-size: 12px;
-        color: var(--muted);
-        line-height: 1.5;
-        padding-top: 24px;
-      }
-      .hidden {
-        display: none !important;
-      }
-      @media (max-width: 900px) {
-        .field,
-        .field.wide {
-          grid-column: span 6;
-        }
-        .field.small {
-          grid-column: span 3;
-        }
-        .workspace {
-          grid-template-columns: 1fr;
-        }
-        .article-list {
-          max-height: 430px;
-        }
-      }
-      @media (max-width: 620px) {
-        .top .wrap,
-        .hero .wrap,
-        main {
-          padding-left: 15px;
-          padding-right: 15px;
-        }
-        .product {
-          display: none;
-        }
-        .field,
-        .field.wide,
-        .field.small {
-          grid-column: 1/-1;
-        }
-        .posttop {
-          display: block;
-        }
-      }
-    </style>
+    <title>Sahan Social Scout</title>
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="top">
@@ -610,17 +13,17 @@
           <img
             id="logo"
             src="assets/sahan-wordmark.png"
-            alt="Sahan Journal"
+            alt="Sahan Social Scout"
             onerror="
               this.style.display = 'none';
               document.getElementById('brandFallback').style.display = 'block';
             "
           />
           <div id="brandFallback" class="brand-fallback" style="display: none">
-            SAHAN <span>JOURNAL</span>
+            SAHAN <span>SOCIAL SCOUT</span>
           </div>
         </div>
-        <div class="product">Community Citation Tracker · v0.6</div>
+        <div class="product">SAHAN SOCIAL SCOUT · v1.0</div>
       </div>
     </header>
     <section class="hero">
@@ -853,8 +256,8 @@
                 placeholder="Filter mentions by text or account"
                 aria-label="Filter mentions by text or account"
               /><label class="check"
-                ><input type="checkbox" id="redditHideSahan" /> Hide Sahan’s
-                own posts</label
+                ><input type="checkbox" id="redditHideSahan" /> Hide Sahan’s own
+                posts</label
               ><label class="check"
                 ><input type="checkbox" id="redditHideLinkOnly" /> Hide
                 link-only shares</label
@@ -1079,11 +482,7 @@
         }
       }
       function byline(r) {
-        return (
-          r.yoast_head_json?.author ||
-          r.author_name ||
-          ""
-        );
+        return r.yoast_head_json?.author || r.author_name || "";
       }
       function renderArticles() {
         $("articleCount").textContent = `${selected.size} selected`;
@@ -1179,10 +578,19 @@
         if ($(pfx + "HideSahan").checked && p.publisher_owned) return false;
         if ($(pfx + "HideLinkOnly").checked && p.share_type === "link_only")
           return false;
-        const q = $(pfx + "FilterText").value.trim().toLowerCase();
+        const q = $(pfx + "FilterText")
+          .value.trim()
+          .toLowerCase();
         return !q || text.toLowerCase().includes(q);
       }
-      function renderMentionGroups(data, pfx, renderOne, textOf, emptyMsg, noneMsg) {
+      function renderMentionGroups(
+        data,
+        pfx,
+        renderOne,
+        textOf,
+        emptyMsg,
+        noneMsg,
+      ) {
         let html = "",
           shown = 0,
           total = 0;
@@ -1204,7 +612,8 @@
           }
           html += "</section>";
         });
-        $(pfx + "Results").innerHTML = html || `<div class="empty">${noneMsg}</div>`;
+        $(pfx + "Results").innerHTML =
+          html || `<div class="empty">${noneMsg}</div>`;
         $(pfx + "FilterCount").textContent = total
           ? `Showing ${shown} of ${total} mention${total === 1 ? "" : "s"}`
           : "";
@@ -1247,7 +656,8 @@
           lastBluesky,
           "bluesky",
           renderBskyPost,
-          (p) => `${p.text} ${p.embedded_title} @${p.author_handle} ${p.author_display_name}`,
+          (p) =>
+            `${p.text} ${p.embedded_title} @${p.author_handle} ${p.author_display_name}`,
           "No plausible Bluesky matches returned for this story in this run.",
           "No Bluesky results returned.",
         );
@@ -1312,11 +722,14 @@
         $("authorList").innerHTML =
           pickerOpts
             .map((r, i) => {
-              const on = r.id === "" ? !selectedAuthors.size : selectedAuthors.has(r.id);
+              const on =
+                r.id === "" ? !selectedAuthors.size : selectedAuthors.has(r.id);
               return `<div class="picker-opt ${r.id === "" ? "all" : ""} ${i === pickerActive ? "active" : ""}" role="option" aria-selected="${on}" data-idx="${i}"><span class="check">${on ? "✓" : ""}</span><span>${esc(r.name)}</span>${r.count ? `<span class="count">${r.count}</span>` : ""}</div>`;
             })
             .join("") +
-          (matches.length ? "" : '<div class="picker-empty">No matching reporters</div>');
+          (matches.length
+            ? ""
+            : '<div class="picker-empty">No matching reporters</div>');
         const act = $("authorList").querySelector(".picker-opt.active");
         if (act) act.scrollIntoView({ block: "nearest" });
       }
@@ -1364,7 +777,8 @@
           e.preventDefault();
           if (!open) return openAuthorList();
           const n = pickerOpts.length;
-          pickerActive = (pickerActive + (e.key === "ArrowDown" ? 1 : n - 1)) % n;
+          pickerActive =
+            (pickerActive + (e.key === "ArrowDown" ? 1 : n - 1)) % n;
           renderAuthorList();
         } else if (e.key === "Enter") {
           if (open) {
@@ -1373,7 +787,11 @@
           }
         } else if (e.key === "Escape") {
           closeAuthorList();
-        } else if (e.key === "Backspace" && !$("authorInput").value && selectedAuthors.size) {
+        } else if (
+          e.key === "Backspace" &&
+          !$("authorInput").value &&
+          selectedAuthors.size
+        ) {
           selectedAuthors.delete([...selectedAuthors].pop());
           renderAuthorChips();
           renderAuthorList();

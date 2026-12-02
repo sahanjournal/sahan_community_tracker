@@ -17,7 +17,7 @@ Use an **app password**, not the account's main password. App passwords can be r
 In the same Terminal window where you will start the dashboard, run:
 
 ```bash
-export BSKY_HANDLE="your-account.bsky.social"
+export BSKY_HANDLE="sahanjournal.bsky.social"
 export BSKY_APP_PASSWORD="xxxx-xxxx-xxxx-xxxx"
 ```
 
